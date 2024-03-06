@@ -180,13 +180,29 @@
 
 # DockerFile文件方法
 > FROM		基礎鏡像
+***
+
 > RUN		製作鏡像實執行的命令
+***
+
 > ADD		複製文件到鏡像(自動解壓)
+***
+
 > COPY		複製文件到鏡像(不解壓)
+***
+
 > EXPOSE		聲明開放埠口
+***
+
 > ENV		設置容器啟動後的環境變量
+***
+
 > WORKDIR		定義容器默認工作目錄
+
+***
 > CMD		容器啟動時執行的命令 ["","","" ]
+***
+
 
 # 創建範本VENV
 > FROM	[image名稱]
@@ -244,3 +260,17 @@
 > docker container inspect [container_id]
 ##創建執行MYSQL container
 > docker run -p [port_in]:[port_out] --net [network_name] --ip [ip] --name [name] -e MYSQL_USER="user_name" -e MYSQL_ROOT_PASSWORD=[root_password] -d [mysql_image]
+
+***
+
+***
+
+***
+
+***
+
+***
+
+***
+
+***
