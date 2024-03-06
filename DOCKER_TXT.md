@@ -320,27 +320,14 @@
 ## 推送IMAGE
 > docker pull [image_name]
 ## DockerFile目錄結構
-> d)dockerfile
-***
+`d)dockerfile`
+   `┐`
+   `d)App_File`
+      `┐`
+      `d)App`
+      `f)requirements.txt`
+   `f)Dockerfile`
 
->   ┐
-
-***
->    d)App_File
-***
-
->      ┐
-***
-
->       d)App
-***
-
->       f)requirements.txt
-***
-
->    f)Dockerfile
-
-***
 ## 創建Dockerfile
 > FROM	[image_name]
 ***
