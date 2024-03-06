@@ -206,40 +206,40 @@ CMD	[執行指令]
 
 # 流程
 ## 建立基本網路分割
-docker network create --driver=bridge --subnet=[ip]/16 --gateway=[ip_gateway] [network_neme]
+> docker network create --driver=bridge --subnet=[ip]/16 --gateway=[ip_gateway] [network_neme]
 ##搜索IMAGE
-docker search [search_name]
+> docker search [search_name]
 ## 推送IMAGE
-docker pull [image_name]
+> docker pull [image_name]
 ## DockerFile目錄結構
-d)dockerfile
-  ┐
-   d)App_File
-     ┐
-      d)App
-      f)requirements.txt
-   f)Dockerfile
+> d)dockerfile
+>   ┐
+>    d)App_File
+>      ┐
+>       d)App
+>       f)requirements.txt
+>    f)Dockerfile
 ## 創建Dockerfile
-FROM	[image_name]
-WORKDIR	[App_File]
-COPY	App_File ./
-RUN	pip install --no-cache-dir -r requirements.txt
-CMD	[執行指令]
+> FROM	[image_name]
+> WORKDIR	[App_File]
+> COPY	App_File ./
+> RUN	pip install --no-cache-dir -r requirements.txt
+> CMD	[執行指令]
 ## 執行build
-docker buile .
+> docker buile .
 ##　查看image
-docker images
+> docker images
 ## 修改image中REPOSITORY&TAG
-docker tag [image_id] [repository_name]:[tag_name]
+> docker tag [image_id] [repository_name]:[tag_name]
 ## 查找network
-docker network ls
+> docker network ls
 ## 查看network資訊
-docker network inspect [network_name]
+> docker network inspect [network_name]
 ## 查看image
-docker images
+> docker images
 ## 創建執行container
-docker run --net [network_neme] -p [in_port]:[out_port] name [container_name] -d [image_name]
+> docker run --net [network_neme] -p [in_port]:[out_port] name [container_name] -d [image_name]
 ## 查看container分配IP
-docker container inspect [container_id]
+> docker container inspect [container_id]
 ##創建執行MYSQL container
-docker run -p [port_in]:[port_out] --net [network_name] --ip [ip] --name [name] -e MYSQL_USER="user_name" -e MYSQL_ROOT_PASSWORD=[root_password] -d [mysql_image]
+> docker run -p [port_in]:[port_out] --net [network_name] --ip [ip] --name [name] -e MYSQL_USER="user_name" -e MYSQL_ROOT_PASSWORD=[root_password] -d [mysql_image]
