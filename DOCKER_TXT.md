@@ -40,19 +40,44 @@
  ## 參數
 >   -i		交互式
 ***
+
 >   -t		終端
+***
+
 >   -d		後臺運行
+***
+
 >   -p		綁定連接埠	ex:-p [服務連接埠]:[容器連接埠] 
+***
+
 >   -v		映射文件	ex:-v [映射文件位置]:[容器文件位置]
+***
+
 >   -h		指定主機名	ex:-h [主機名]
+***
+
 >   --name	容器名		ex:--name [容器名]
+***
+
 >   --network	網路共享設定	ex:--network=[網路類型]
+***
+
       ### 網路類型
 >     		host		與主機共享網路
+***
+
 >     		container	共享其他容器網路命名空間
+***
+
 >     		none		無網路模式
+***
+
 >     		bridge		默認模式
+***
+
 >     		自訂義網路	自由創建橋接網路或者overlay網路
+***
+
 
 # 建立運行容器綁定服務連接埠實例
 > docker run -itd -p [服務連接埠]:[容器連接埠] image:[服務名稱]
@@ -68,8 +93,14 @@
 
 # 查看正在運行的容器
 > docker ps [-參數]
+***
+
 >   -a		所有容器
+***
+
 >   -q		只顯示容器ID
+***
+
 
 # 刪除容器
 > docker rm [容器ID]
@@ -103,11 +134,23 @@
 
 # 建立容器網路
 > docker network create --driver=[網路類型] [自訂名稱]
+***
+
 >   host		與主機共享網路
+***
+
 >   container	共享其他容器網路命名空間
+***
+
 >   none		無網路模式
+***
+
 >   bridge	默認模式
+***
+
 >   自訂義網路	自由創建橋接網路或者overlay網路
+***
+
 
 # 複製文件(上傳)
 > docker cp [本機文件路徑] [容器ID]:[容器內路徑]
@@ -146,14 +189,28 @@
 
 ## 修改docker鏡像下載地址
 > vim /etc/docker/daemon.json
+***
+
 > {
+***
+
 > 	"registry-mirrors":[https://[主機名]:443]
+***
+
 > 	"insecure-registries":[https://[主機名]:443]
+***
+
 > }
+***
+
 
 ## 修改hosts文件
 > vim /etc/hosts
+***
+
 > [內部主機ip] harbor
+***
+
 
 ## 重啟docker服務
 > systemctl restart docker
@@ -163,7 +220,11 @@
 
 ##預設帳號密碼
 > Username:admin
+***
+
 > Password:Harbor12345
+***
+
 
 ## image加入library庫
 > docker tag image:[鏡像名稱] [主機名]:443/library/image:[鏡像名稱]
@@ -176,7 +237,11 @@
 
 ## harbor停止時啟動harbor方法
 > cd /usr/local/harbor/
+***
+
 > docker compose start
+***
+
 
 # DockerFile文件方法
 > FROM		基礎鏡像
@@ -206,20 +271,46 @@
 
 # 創建範本VENV
 > FROM	[image名稱]
+***
+
 > RUN	pip install virtualenv
+***
+
 > WORKDIR [app包目錄名]
+***
+
 > COPY	[複製app包名] ./
+***
+
 > ENV	VIRTUAL_ENV=[venv路徑]
+***
+
 > RUN	virtualenv $VIRTUAL_ENV
+***
+
 > ENV	PATH="$VIRTUAL_ENV/bin:$PATH"
+***
+
 > CMD	[執行指令]
+***
+
 
 # 創建範本
 > FROM	[image名稱]
+***
+
 > WORKDIR [app包目錄名]
+***
+
 > COPY	[複製app包名] ./
+***
+
 > RUN	pip install --no-cache-dir -r requirements.txt
+
+***
 > CMD	[執行指令]
+
+***
 
 # 流程
 ## 建立基本網路分割
@@ -230,18 +321,42 @@
 > docker pull [image_name]
 ## DockerFile目錄結構
 > d)dockerfile
+***
+
 >   ┐
+
+***
 >    d)App_File
+***
+
 >      ┐
+***
+
 >       d)App
+***
+
 >       f)requirements.txt
+***
+
 >    f)Dockerfile
+
+***
 ## 創建Dockerfile
 > FROM	[image_name]
+***
+
 > WORKDIR	[App_File]
+***
+
 > COPY	App_File ./
+***
+
 > RUN	pip install --no-cache-dir -r requirements.txt
+***
+
 > CMD	[執行指令]
+
+***
 ## 執行build
 > docker buile .
 ##　查看image
@@ -261,16 +376,4 @@
 ##創建執行MYSQL container
 > docker run -p [port_in]:[port_out] --net [network_name] --ip [ip] --name [name] -e MYSQL_USER="user_name" -e MYSQL_ROOT_PASSWORD=[root_password] -d [mysql_image]
 
-***
 
-***
-
-***
-
-***
-
-***
-
-***
-
-***
