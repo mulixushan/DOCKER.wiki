@@ -218,7 +218,7 @@
 ## 登錄harbor
 > docker login https://[主機名]:443
 
-##預設帳號密碼
+## 預設帳號密碼
 > Username:admin
 ***
 
