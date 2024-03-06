@@ -119,9 +119,9 @@
 > apt-get install docker-compose-plugin
 > Harbor下載網址
 > https://github.com/goharbor/harbor/releases
-##解壓
+## 解壓
 > tar -xf [Harbor壓縮檔位置] -C /usr/local/
-##私鑰生成
+## 私鑰生成
 > cd /usr/local/barbor
 > openssl genrsa -out [自定義路徑]/cert.key 2048
 > openssl req -new -x509 -days 3650 -key [自定義路徑]/cert.key -out [自定義路徑]/cert.crt -subj "/C=[國家]/ST=[城市]/L=[所在地]/O=[公司名稱]/OU=[公司類型]/CN=[網域]"
@@ -177,7 +177,7 @@
 > cd /usr/local/harbor/
 > docker compose start
 
-#DockerFile文件方法
+# DockerFile文件方法
 > FROM		基礎鏡像
 > RUN		製作鏡像實執行的命令
 > ADD		複製文件到鏡像(自動解壓)
@@ -187,7 +187,7 @@
 > WORKDIR		定義容器默認工作目錄
 > CMD		容器啟動時執行的命令 ["","","" ]
 
-#創建範本VENV
+# 創建範本VENV
 > FROM	[image名稱]
 > RUN	pip install virtualenv
 > WORKDIR [app包目錄名]
@@ -197,7 +197,7 @@
 > ENV	PATH="$VIRTUAL_ENV/bin:$PATH"
 > CMD	[執行指令]
 
-#創建範本
+# 創建範本
 > FROM	[image名稱]
 > WORKDIR [app包目錄名]
 > COPY	[複製app包名] ./
@@ -207,7 +207,7 @@
 # 流程
 ## 建立基本網路分割
 > docker network create --driver=bridge --subnet=[ip]/16 --gateway=[ip_gateway] [network_neme]
-##搜索IMAGE
+## 搜索IMAGE
 > docker search [search_name]
 ## 推送IMAGE
 > docker pull [image_name]
